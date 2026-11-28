@@ -270,25 +270,31 @@ p6df::modules::js::langs::nodenv() {
   p6_run_dir "$P6_DFZ_SRC_DIR/nodenv/node-build" p6_git_cli_pull_rebase_autostash_ff_only
   p6_run_dir "$P6_DFZ_SRC_DIR/nodenv/nodenv" p6_git_cli_pull_rebase_autostash_ff_only
 
-  local ver_major
-  for ver_major in 22 24 25; do
-    # nuke the old one
-    local previous=$(p6df::modules::js::nodenv::latest::installed "$ver_major")
-    nodenv uninstall -f "$previous"
+  # bare majors track their latest patch (previous latest is removed)
+  # pins come after majors so a pin removed as a "previous" is reinstalled
+  local ver
+  local global=26
+  for ver in 22 24 26 20.11.1 22.6.0 24.12.0 24.14.0 24.22.1; do
+    if [[ "$ver" != *.* ]]; then
+      nodenv uninstall -f "$(p6df::modules::js::nodenv::latest::installed "$ver")"
+    fi
 
-    # get the shiny one
-    local latest=$(p6df::modules::js::nodenv::latest "$ver_major")
-
-    nodenv install -s "$latest"
-    nodenv global "$latest"
+    nodenv install -s "$ver"
+    nodenv global "$ver"
     nodenv rehash
 
     npm install -g npm
     p6_js_npm_global_install "yarn"
+    nodenv which corepack >/dev/null 2>&1 || p6_js_npm_global_install "corepack"
+    nodenv rehash
     corepack enable
     p6_js_npm_global_install "lerna"
     nodenv rehash
   done
+
+  # newest major wins
+  nodenv global "$global"
+  nodenv rehash
 
   p6_return_void
 }
@@ -303,7 +309,7 @@ p6df::modules::js::langs::nodenv() {
 p6df::modules::js::aliases::lerna() {
 
   # runs an npm script via lerna for a the current module
-#  p6_alias "lr" "lerna run --stream --scope $(node -p 'require(\'./package.json\').name\')"
+  p6_alias "lr" "lerna run --stream --scope $(node -p 'require(\'./package.json\').name')"
 
   # runs "npm run build" (build + test) for the current module
   p6_alias "lb" "lr build"
