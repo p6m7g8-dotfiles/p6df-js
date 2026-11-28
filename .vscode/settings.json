@@ -1,17 +1,22 @@
 {
     "cSpell.words": [
+        "arvoretech",
         "autostash",
         "bourhaouta",
         "bradgashler",
         "bradlc",
+        "dbaeumer",
         "dfmt",
         "formulahendry",
         "gregorbiswanger",
         "heybourn",
         "htmltagwrap",
         "nodenv",
+        "nvmrc",
         "orta",
         "pgollucci",
-        "tailwindshades"
+        "tailwindshades",
+        "yarnpkg",
+        "yarnrc"
     ]
 }
