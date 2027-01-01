@@ -48,9 +48,9 @@ main() {
 	p6_test_start "only anonymous-cli-metrics.json is linked under HOME .npm"
 	(
 		local links
-		# ls -A lists dotfiles too and avoids unmatched globs (zsh errors on them)
-		links=$(ls -A "$home/.npm" | while read -r f; do
-			[ -L "$home/.npm/$f" ] && printf ' %s' "$f"
+		# find lists dotfiles too and avoids unmatched globs (zsh errors on them)
+		links=$(find "$home/.npm" -mindepth 1 -maxdepth 1 -type l | while read -r f; do
+			printf ' %s' "${f##*/}"
 		done)
 		p6_test_assert_eq "$links" " anonymous-cli-metrics.json" "one link"
 	)
