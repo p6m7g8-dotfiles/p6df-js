@@ -109,7 +109,10 @@ p6df::modules::js::home::symlinks() {
 
   p6_dir_mk "$P6_DFZ_SRC_DIR/nodenv/nodenv/plugins"
   p6_file_symlink "$P6_DFZ_SRC_DIR/nodenv/node-build" "$P6_DFZ_SRC_DIR/nodenv/nodenv/plugins/node-build"
-  p6_file_symlink "$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR/p6df-js/share/.npm" "$HOME/.npm"
+  # ~/.npm stays a real folder outside any repo: npm writes its cache and logs
+  # there. Link only the tracked file(s) under share/.npm.
+  p6_dir_mk "$HOME/.npm"
+  p6_file_symlink "$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR/p6df-js/share/.npm/anonymous-cli-metrics.json" "$HOME/.npm/anonymous-cli-metrics.json"
   p6_file_symlink "$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR/p6df-js/share/.yarnrc" "$HOME/.yarnrc"
 
   p6_return_void
